@@ -1,0 +1,8 @@
+{
+  "name": "adambloom.net",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    { "binding": "LOOPS", "id": "loops" }
+  ]
+}

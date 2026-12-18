@@ -4,16 +4,14 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
-import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import type { AstroIntegration } from 'astro';
 import compress from 'astro-compress';
 import icon from 'astro-icon';
 
-import astrowind from './vendor/integration';
 
-import { lazyImagesRehypePlugin, readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
+import astrowind from './vendor/integration';
 
 import cloudflare from '@astrojs/cloudflare';
 
@@ -26,7 +24,7 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
 export default defineConfig({
-  output: 'hybrid',
+  output: 'static',
 
   integrations: [
     tailwind({
@@ -39,11 +37,6 @@ export default defineConfig({
         tabler: ['*'],
       },
     }),
-    ...whenExternalScripts(() =>
-      partytown({
-        config: { forward: ['dataLayer.push'] },
-      })
-    ),
     compress({
       CSS: true,
       HTML: {
@@ -66,11 +59,6 @@ export default defineConfig({
     domains: [],
   },
 
-  markdown: {
-    remarkPlugins: [readingTimeRemarkPlugin],
-    rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
-  },
-
   vite: {
     resolve: {
       alias: {
@@ -80,9 +68,6 @@ export default defineConfig({
   },
 
   adapter: cloudflare({
-    platformProxy: {
-      enabled: true,
-    },
     imageService: 'passthrough',
   }),
 });

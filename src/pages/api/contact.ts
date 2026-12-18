@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { LoopsClient } from 'loops';
+import { env } from 'cloudflare:workers';
+
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -23,7 +25,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return new Response(JSON.stringify({ errors: errors }), { status: 400 });
   }
 
-  const loopsKv = locals.runtime.env.LOOPS;
+  const loopsKv = env.LOOPS;
   const loopsApiKey = await loopsKv.get('api_key');
   const loopsEmail = await loopsKv.get('email');
   const loopsTransactionalId = await loopsKv.get('transactionalId');
