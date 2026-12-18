@@ -4,7 +4,7 @@ import { env } from 'cloudflare:workers';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   const data = await request.formData();
   const name = data.get('name');
   const email = data.get('email');

@@ -18,7 +18,7 @@ export default function Form(props: Props) {
       method: 'POST',
       body: formData,
     });
-    const data = await response.json();
+    const data: { errors?: any } = await response.json();
     setFormResponse({ success: response.status === 202, errors: data?.errors });
     setIsSubmitting(false);
   }

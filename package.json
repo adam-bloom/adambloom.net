@@ -51,7 +51,7 @@
     "@typescript-eslint/eslint-plugin": "^8.8.1",
     "@typescript-eslint/parser": "^8.8.1",
     "astro-compress": "2.4.4",
-    "astro-eslint-parser": "^1.0.3",
+    "astro-eslint-parser": "^3.2.0",
     "cf": "^1.1.0",
     "eslint": "^9.12.0",
     "eslint-plugin-astro": "^1.2.4",
@@ -59,7 +59,7 @@
     "js-yaml": "^5.6.0",
     "mdast-util-to-string": "^4.0.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "reading-time": "^1.5.0",
     "sharp": "0.35.6",
     "tailwind-merge": "^3.7.3",
@@ -67,5 +67,11 @@
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.8.1",
     "unist-util-visit": "^5.2.0"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": {
+      "@emnapi/core": "2.0.0-beta.3",
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }

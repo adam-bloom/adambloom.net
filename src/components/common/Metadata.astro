@@ -72,7 +72,7 @@ const og = await adaptOpenGraphImages(
 {og?.locale && <meta property="og:locale" content={og.locale} />}
 {og?.site_name && <meta property="og:site_name" content={og.site_name} />}
 {
-  (og?.images ?? []).map((image) => (
+  (og?.images ?? []).map((image: any) => (
     <>
       <meta property="og:image" content={image.url} />
       {image.width && <meta property="og:image:width" content={String(image.width)} />}
