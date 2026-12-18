@@ -1,5 +1,6 @@
 export const footerData = {
   socialLinks: [
+  {ariaLabel: 'Privacy', text: 'Privacy', href: '/privacy'},
     {
       ariaLabel: 'LinkedIn',
       icon: 'tabler:brand-linkedin',

@@ -1,20 +1,20 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
+import Layout from "~/layouts/PageLayout.astro";
 
-import Contact from '~/components/widgets/Contact.astro';
-import Features from '~/components/widgets/Features.astro';
-import Header from '~/components/widgets/Header.astro';
-import Hero from '~/components/widgets/HeroText.astro';
-import Steps from '~/components/widgets/Steps.astro';
+import Contact from "~/components/widgets/Contact.astro";
+import Features from "~/components/widgets/Features.astro";
+import Header from "~/components/widgets/Header.astro";
+import Hero from "~/components/widgets/HeroText.astro";
+import Steps from "~/components/widgets/Steps.astro";
 ---
 
 <Layout>
   <Fragment slot="header">
     <Header
       links={[
-        { text: 'Home', href: '/' },
-        { text: 'Experience', href: '#experience' },
-        { text: 'Contact', href: '#contact' },
+        { text: "Home", href: "/" },
+        { text: "Experience", href: "#experience" },
+        { text: "Contact", href: "#contact" },
       ]}
       isSticky
       showToggleTheme
@@ -24,8 +24,8 @@ import Steps from '~/components/widgets/Steps.astro';
   <Hero title="Adam Bloom">
     <Fragment slot="subtitle">
       Software Engineer, Puzzle Solver <br />
-      <br />
-      I bring years of experience solving complex puzzles across a wide variety of software disciplines.
+      <br />I bring years of experience solving complex puzzles across a wide
+      variety of software disciplines.
     </Fragment>
   </Hero>
 
@@ -36,20 +36,20 @@ import Steps from '~/components/widgets/Steps.astro';
       {
         title:
           'Senior Software Engineer <br /> <span class="font-normal">AgileMD</span> <br /> <span class="text-sm font-normal">2022 - Present</span>',
-        icon: 'tabler:briefcase',
+        icon: "tabler:briefcase",
       },
       {
         title:
           'Ground Processing Software Engineer <br /> <span class="font-normal">Spire Global</span> <br /> <span class="text-sm font-normal">2020 - 2022</span>',
-        icon: 'tabler:briefcase',
+        icon: "tabler:briefcase",
       },
       {
         title:
           'Software Engineer <br /> <span class="font-normal">Viasat</span> <br /> <span class="text-sm font-normal">2016 - 2020</span>',
-        icon: 'tabler:briefcase',
+        icon: "tabler:briefcase",
       },
     ]}
-    classes={{ container: 'max-w-3xl' }}
+    classes={{ container: "max-w-3xl" }}
   />
 
   <Steps
@@ -58,14 +58,14 @@ import Steps from '~/components/widgets/Steps.astro';
     items={[
       {
         title: `Master of Electrical Engineering <br /> <span class="font-normal">Rice University</span> <br /> <span class="text-sm font-normal">2015</span>`,
-        icon: 'tabler:school',
+        icon: "tabler:school",
       },
       {
         title: `Bachelor of Science in Electrical Engineering <br /> <span class="font-normal">Rice University</span> <br /> <span class="text-sm font-normal">2015</span>`,
-        icon: 'tabler:school',
+        icon: "tabler:school",
       },
     ]}
-    classes={{ container: 'max-w-3xl' }}
+    classes={{ container: "max-w-3xl" }}
   />
 
   <Features
@@ -75,28 +75,28 @@ import Steps from '~/components/widgets/Steps.astro';
     defaultIcon="tabler:point-filled"
     items={[
       {
-        title: 'Data pipelines and processing',
-        description: 'Both streaming and batch processing',
+        title: "Data pipelines and processing",
+        description: "Both streaming and batch processing",
       },
       {
-        title: 'Monitoring and Observability',
-        description: 'Experience implementing site reliability best practices',
+        title: "Monitoring and Observability",
+        description: "Experience implementing site reliability best practices",
       },
       {
-        title: 'Continuous Integration and Delivery',
-        description: 'Streamline software testing and deployment',
+        title: "Continuous Integration and Delivery",
+        description: "Streamline software testing and deployment",
       },
       {
-        title: 'Cloud Infrastructure',
-        description: 'Experienced in AWS and Kubernetes',
+        title: "Cloud Infrastructure",
+        description: "Experienced in AWS and Kubernetes",
       },
       {
-        title: 'Agile Scrum Methodologies',
-        description: 'Product Owner and Scrum Master Certifications',
+        title: "Agile Scrum Methodologies",
+        description: "Product Owner and Scrum Master Certifications",
       },
       {
-        title: 'Leadership and Mentorship',
-        description: 'Coaching and developing software engineers',
+        title: "Leadership and Mentorship",
+        description: "Coaching and developing software engineers",
       },
     ]}
   />
@@ -106,19 +106,22 @@ import Steps from '~/components/widgets/Steps.astro';
     title="Contact Me"
     inputs={[
       {
-        type: 'text',
-        name: 'name',
-        label: 'Your Name',
+        type: "text",
+        name: "name",
+        label: "Your Name",
       },
       {
-        type: 'email',
-        name: 'email',
-        label: 'Email',
+        type: "email",
+        name: "email",
+        label: "Email",
       },
     ]}
     textarea={{
-      label: 'Message',
+      label: "Message",
     }}
-    button={'Send message'}
+    button={"Send message"}
+    disclaimer={{
+      html: 'By submitting this form, you agree that we may collect and use the personal information provided (such as your name and email address). We do not sell or share your data with third parties. See the <a href="/privacy">privacy policy</a> for more details.',
+    }}
   />
 </Layout>

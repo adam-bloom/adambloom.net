@@ -81,8 +81,14 @@ export default function Form(props: Props) {
             />
           </div>
           <div class="ml-3">
-            <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
-              {props.disclaimer.label}
+              <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+                {props.disclaimer.html && (
+                <span
+                  class="disclaimer"
+                  dangerouslySetInnerHTML={{ __html: props.disclaimer.html }}
+                />
+                )}
+                {props.disclaimer.label}
             </label>
           </div>
         </div>

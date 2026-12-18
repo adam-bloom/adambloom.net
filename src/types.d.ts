@@ -131,6 +131,7 @@ export interface Textarea {
 
 export interface Disclaimer {
   label?: string;
+  html?: string;
 }
 
 // COMPONENTS
