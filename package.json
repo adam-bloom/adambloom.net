@@ -33,10 +33,10 @@
     "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "limax": "4.2.3",
-    "loops": "^3.3.0",
+    "loops": "^8.1.0",
     "preact": "^11.3.0",
     "typescript": "^5.6.3",
-    "unpic": "^3.18.0"
+    "unpic": "^4.2.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
