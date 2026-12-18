@@ -1,5 +1,3 @@
-import merge from 'lodash.merge';
-
 import type { MetaData } from '~/types';
 
 export type Config = {
@@ -10,7 +8,6 @@ export type Config = {
     blog?: AppBlogConfig;
   };
   ui?: unknown;
-  analytics?: unknown;
 };
 
 export interface SiteConfig {
@@ -69,20 +66,24 @@ export interface AppBlogConfig {
     };
   };
 }
-export interface AnalyticsConfig {
-  vendors: {
-    googleAnalytics: {
-      id?: string;
-      partytown?: boolean;
-    };
-  };
-}
 
 export interface UIConfig {
   theme: string;
 }
 
 const DEFAULT_SITE_NAME = 'Website';
+
+const isPlainObject = (v: unknown): v is Record<string, any> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+function merge<T extends Record<string, any>>(base: T, override?: Record<string, any>): T {
+  const out: Record<string, any> = { ...base };
+  for (const [key, value] of Object.entries(override ?? {})) {
+    if (value === undefined) continue;
+    out[key] = isPlainObject(value) && isPlainObject(out[key]) ? merge(out[key], value) : value;
+  }
+  return out as T;
+}
 
 const getSite = (config: Config) => {
   const _default = {
@@ -94,7 +95,7 @@ const getSite = (config: Config) => {
     googleSiteVerificationId: '',
   };
 
-  return merge({}, _default, config?.site ?? {}) as SiteConfig;
+  return merge(_default, config?.site ?? {}) as SiteConfig;
 };
 
 const getMetadata = (config: Config) => {
@@ -115,7 +116,7 @@ const getMetadata = (config: Config) => {
     },
   };
 
-  return merge({}, _default, config?.metadata ?? {}) as MetaDataConfig;
+  return merge(_default, config?.metadata ?? {}) as MetaDataConfig;
 };
 
 const getI18N = (config: Config) => {
@@ -124,7 +125,7 @@ const getI18N = (config: Config) => {
     textDirection: 'ltr',
   };
 
-  const value = merge({}, _default, config?.i18n ?? {});
+  const value = merge(_default, config?.i18n ?? {});
 
   return value as I18NConfig;
 };
@@ -169,7 +170,7 @@ const getAppBlog = (config: Config) => {
     },
   };
 
-  return merge({}, _default, config?.apps?.blog ?? {}) as AppBlogConfig;
+  return merge(_default, config?.apps?.blog ?? {}) as AppBlogConfig;
 };
 
 const getUI = (config: Config) => {
@@ -177,20 +178,7 @@ const getUI = (config: Config) => {
     theme: 'system',
   };
 
-  return merge({}, _default, config?.ui ?? {});
-};
-
-const getAnalytics = (config: Config) => {
-  const _default = {
-    vendors: {
-      googleAnalytics: {
-        id: undefined,
-        partytown: true,
-      },
-    },
-  };
-
-  return merge({}, _default, config?.analytics ?? {}) as AnalyticsConfig;
+  return merge(_default, config?.ui ?? {});
 };
 
 export default (config: Config) => ({
@@ -199,5 +187,4 @@ export default (config: Config) => ({
   METADATA: getMetadata(config),
   APP_BLOG: getAppBlog(config),
   UI: getUI(config),
-  ANALYTICS: getAnalytics(config),
 });

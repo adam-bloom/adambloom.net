@@ -12,10 +12,6 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "exclude": [
-    "dist/"
-  ],
-  "include": [
-    "./.cloudflare/types/index.d.ts"
-  ]
+  "exclude": ["dist/", ".cloudflare/output"],
+  "include": [".astro/types.d.ts", ".cloudflare/types/index.d.ts", "**/*"]
 }
