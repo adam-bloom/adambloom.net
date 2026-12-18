@@ -18,6 +18,7 @@ export default function Form(props: Props) {
       method: 'POST',
       body: formData,
     });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const data: { errors?: any } = await response.json();
     setFormResponse({ success: response.status === 202, errors: data?.errors });
     setIsSubmitting(false);
@@ -81,14 +82,11 @@ export default function Form(props: Props) {
             />
           </div>
           <div class="ml-3">
-              <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
-                {props.disclaimer.html && (
-                <span
-                  class="disclaimer"
-                  dangerouslySetInnerHTML={{ __html: props.disclaimer.html }}
-                />
-                )}
-                {props.disclaimer.label}
+            <label for="disclaimer" class="cursor-pointer select-none text-sm text-gray-600 dark:text-gray-400">
+              {props.disclaimer.html && (
+                <span class="disclaimer" dangerouslySetInnerHTML={{ __html: props.disclaimer.html }} />
+              )}
+              {props.disclaimer.label}
             </label>
           </div>
         </div>

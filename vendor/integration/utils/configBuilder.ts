@@ -73,10 +73,13 @@ export interface UIConfig {
 
 const DEFAULT_SITE_NAME = 'Website';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const isPlainObject = (v: unknown): v is Record<string, any> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function merge<T extends Record<string, any>>(base: T, override?: Record<string, any>): T {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const out: Record<string, any> = { ...base };
   for (const [key, value] of Object.entries(override ?? {})) {
     if (value === undefined) continue;
