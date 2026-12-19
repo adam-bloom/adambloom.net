@@ -4,34 +4,24 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
-import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
-import type { AstroIntegration } from 'astro';
 import compress from 'astro-compress';
 import icon from 'astro-icon';
 
 import astrowind from './vendor/integration';
 
-import { lazyImagesRehypePlugin, readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
-
 import cloudflare from '@astrojs/cloudflare';
 
 import preact from '@astrojs/preact';
 
+import tailwindcss from '@tailwindcss/vite';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const hasExternalScripts = false;
-const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
-  hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
-
 export default defineConfig({
-  output: 'hybrid',
+  output: 'static',
 
   integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap(),
     mdx(),
     icon({
@@ -39,11 +29,6 @@ export default defineConfig({
         tabler: ['*'],
       },
     }),
-    ...whenExternalScripts(() =>
-      partytown({
-        config: { forward: ['dataLayer.push'] },
-      })
-    ),
     compress({
       CSS: true,
       HTML: {
@@ -66,23 +51,15 @@ export default defineConfig({
     domains: [],
   },
 
-  markdown: {
-    remarkPlugins: [readingTimeRemarkPlugin],
-    rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
-  },
-
   vite: {
+    plugins: [tailwindcss()],
     resolve: {
-      alias: {
-        '~': path.resolve(__dirname, './src'),
-      },
+      alias: { '~': path.resolve(__dirname, './src') },
     },
   },
 
   adapter: cloudflare({
-    platformProxy: {
-      enabled: true,
-    },
     imageService: 'passthrough',
+    prerenderEnvironment: 'node',
   }),
 });

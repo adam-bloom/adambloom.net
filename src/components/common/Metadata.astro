@@ -1,13 +1,7 @@
 ---
-import { AstroSeo } from '@astrolib/seo';
-import merge from 'lodash.merge';
-
-import type { Props as AstroSeoProps } from '@astrolib/seo';
-
 import { I18N, METADATA, SITE } from 'astrowind:config';
 import type { MetaData } from '~/types';
 import { getCanonical } from '~/utils/permalinks';
-
 import { adaptOpenGraphImages } from '~/utils/images';
 
 export interface Props extends MetaData {
@@ -23,40 +17,67 @@ const {
   openGraph = {},
 } = Astro.props;
 
-const seoProps: AstroSeoProps = merge(
+// Later layers win, but undefined never overwrites (what lodash.merge did for us).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const defined = <T extends Record<string, any>>(obj: T): Partial<T> =>
+  Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined)) as Partial<T>;
+
+// Title: page title, else site default, wrapped in the template unless the page opts out.
+const baseTitle = title ?? METADATA?.title?.default ?? '';
+const template = ignoreTitleTemplate ? '%s' : (METADATA?.title?.template ?? '%s');
+const finalTitle = template.replace('%s', baseTitle);
+
+const finalDescription = description ?? METADATA?.description;
+
+// Robots: page overrides site, and the default is noindex,nofollow, as before.
+const noindex =
+  typeof robots?.index !== 'undefined'
+    ? !robots.index
+    : typeof METADATA?.robots?.index !== 'undefined'
+      ? !METADATA.robots.index
+      : true;
+const nofollow =
+  typeof robots?.follow !== 'undefined'
+    ? !robots.follow
+    : typeof METADATA?.robots?.follow !== 'undefined'
+      ? !METADATA.robots.follow
+      : true;
+
+const og = await adaptOpenGraphImages(
   {
-    title: '',
-    titleTemplate: '%s',
-    canonical: canonical,
-    noindex: true,
-    nofollow: true,
-    description: undefined,
-    openGraph: {
-      url: canonical,
-      site_name: SITE?.name,
-      images: [],
-      locale: I18N?.language || 'en',
-      type: 'website',
-    },
+    url: canonical,
+    site_name: SITE?.name,
+    images: [],
+    locale: I18N?.language || 'en',
+    type: 'website',
+    ...defined(METADATA?.openGraph ?? {}),
+    ...defined({ url: canonical, ...openGraph }),
   },
-  {
-    title: METADATA?.title?.default,
-    titleTemplate: METADATA?.title?.template,
-    noindex: typeof METADATA?.robots?.index !== 'undefined' ? !METADATA.robots.index : undefined,
-    nofollow: typeof METADATA?.robots?.follow !== 'undefined' ? !METADATA.robots.follow : undefined,
-    description: METADATA?.description,
-    openGraph: METADATA?.openGraph,
-  },
-  {
-    title: title,
-    titleTemplate: ignoreTitleTemplate ? '%s' : undefined,
-    canonical: canonical,
-    noindex: typeof robots?.index !== 'undefined' ? !robots.index : undefined,
-    nofollow: typeof robots?.follow !== 'undefined' ? !robots.follow : undefined,
-    description: description,
-    openGraph: { url: canonical, ...openGraph },
-  }
+  Astro.site
 );
 ---
 
-<AstroSeo {...{ ...seoProps, openGraph: await adaptOpenGraphImages(seoProps?.openGraph, Astro.site) }} />
+<title>{finalTitle}</title>
+{finalDescription && <meta name="description" content={finalDescription} />}
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={`${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`} />
+
+<meta property="og:title" content={og?.title ?? finalTitle} />
+{(og?.description ?? finalDescription) && (
+  <meta property="og:description" content={og?.description ?? finalDescription} />
+)}
+{og?.url && <meta property="og:url" content={og.url} />}
+{og?.type && <meta property="og:type" content={og.type} />}
+{og?.locale && <meta property="og:locale" content={og.locale} />}
+{og?.site_name && <meta property="og:site_name" content={og.site_name} />}
+{
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (og?.images ?? []).map((image: any) => (
+    <>
+      <meta property="og:image" content={image.url} />
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+      {image.alt && <meta property="og:image:alt" content={image.alt} />}
+    </>
+  ))
+}
