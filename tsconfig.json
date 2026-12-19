@@ -5,11 +5,20 @@
     "allowJs": true,
     "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": [
+        "src/*"
+      ]
     },
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },
-  "exclude": ["dist/", ".cloudflare/output"],
-  "include": [".astro/types.d.ts", ".cloudflare/types/index.d.ts", "**/*"]
+  "exclude": [
+    "dist/",
+    ".cloudflare/output"
+  ],
+  "include": [
+    ".astro/types.d.ts",
+    "**/*",
+    "./.cloudflare/types/index.d.ts"
+  ]
 }
